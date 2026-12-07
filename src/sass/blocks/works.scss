@@ -1,0 +1,68 @@
+@use "/src/sass/base/mixins.scss" as *;
+@use "/src/sass/base/variables.scss" as *;
+
+.works {
+  padding: 60px 20px 80px;
+  &__wrapper {
+    position: relative;
+  }
+  &__slider {
+    margin-top: 40px;
+  }
+
+  .swiper-slide {
+    img {
+      width: 100%;
+    }
+  }
+  .swiper-pagination {
+    bottom: -35px;
+  }
+  .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 0;
+    background-color: $dark;
+    opacity: 1;
+  }
+  .swiper-pagination-bullet-active {
+    background-color: $ceramic;
+    opacity: 1;
+  }
+  .icon-left-open,
+  .icon-right-open {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 24px;
+  }
+
+  .icon-left-open {
+    left: 0;
+  }
+  .icon-right-open {
+    right: 0;
+  }
+}
+@media screen and (min-width: 768px) {
+  .works {
+    .swiper-slide img {
+      margin: 0 auto;
+      width: 400px;
+      object-fit: cover;
+    }
+  }
+}
+@media screen and (min-width: 1200px) {
+  .works {
+    &__slider {
+      // padding: 0 40px 40px;
+      margin: 80px 40px 0;
+    }
+    .icon-left-open,
+    .icon-right-open {
+      display: block;
+    }
+  }
+}

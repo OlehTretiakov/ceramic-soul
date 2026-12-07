@@ -1,0 +1,91 @@
+@use "/src/sass/base/variables.scss" as *;
+
+.header {
+  &__top {
+    display: flex;
+    justify-content: space-between;
+  }
+  &__nav {
+    display: none;
+  }
+  &__logo {
+    img {
+      width: 100px;
+      height: 100px;
+    }
+  }
+  &__icons {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 17px;
+    color: $dark;
+  }
+}
+
+.burger {
+  padding-right: 40px;
+  height: 23px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 10px;
+  span {
+    display: block;
+    width: 20px;
+    height: 1px;
+    background-color: $dark;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .burger {
+    visibility: hidden;
+  }
+  .header {
+    &__nav {
+      display: block;
+      margin-top: 20px;
+      ul {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+      }
+    }
+    &__link {
+      color: $dark;
+      text-transform: uppercase;
+      font-size: 20px;
+      font-weight: 400;
+    }
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .header {
+    &__icons {
+      gap: 20px;
+      font-size: 24px;
+
+    }
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .header {
+    &__logo {
+      img {
+        width: 150px;
+        height: 150px;
+      }
+    }
+    &__nav {
+      margin-top: 36px;
+      ul {
+        gap: 60px;
+      }
+    }
+    &__link {
+      font-size: 24px;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+@use "/src/sass/base/variables.scss" as *;
+
+@mixin title {
+  color: $dark;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: normal;
+}
+
+@mixin button {
+  display: block;
+  border-radius: 2px;
+  border: 1px solid $dark;
+  text-align: center;
+  text-transform: uppercase;
+  color: $dark;
+  background-color: transparent;
+  cursor: pointer;
+}

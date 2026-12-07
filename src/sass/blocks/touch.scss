@@ -1,0 +1,114 @@
+@use "/src/sass/base/mixins.scss" as *;
+@use "/src/sass/base/variables.scss" as *;
+
+.touch {
+  padding-top: 60px;
+  padding-bottom: 60px;
+  &__wrapper {
+    margin-top: 60px;
+  }
+  &__img {
+    display: none;
+  }
+  form {
+    padding: 4px;
+  }
+  fieldset {
+    margin-bottom: 20px;
+    display: grid;
+    gap: 10px;
+    label {
+      padding: 2px;
+      color: $dark;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 28px;
+    }
+    input {
+      height: 48px;
+      padding: 10px 15px;
+      &::placeholder {
+        color: $ui-disabled;
+      }
+    }
+  }
+  &__input-block {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.form {
+  &__group {
+		margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+	&__checkbox {
+		display: flex;
+		gap: 10px;
+		align-items: center;
+		margin-bottom: 20px;
+		input {
+			margin: 0;
+			padding: 0;
+			width: 15px;
+			height: 15px;
+		}
+		label {
+			font-size: 12px;
+		}
+	}
+	label {
+		padding: 2px;
+		font-size: 20px;
+		line-height: 28px;
+	}
+	textarea {
+		min-height: 132px;
+		resize: none;
+	}
+}
+
+@media screen and (min-width: 768px) {
+  .touch {
+    &__input-block {
+      width: 300px;
+    }
+  }
+  .form {
+    &__group {
+      width: 300px;
+    }
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .touch {
+    &__img {
+      display: block;
+      width: 550px;
+      height: 342px;
+      object-fit: cover;
+      box-shadow: 5px 5px 10px 0px rgba(0, 0, 0, 0.25);
+    }
+    form {
+      padding-left: 20px;
+    }
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .touch {
+    &__img {
+      width: 100%;
+      height: 356px;
+    }
+    fieldset {
+      grid-template-columns: 1fr 1fr;
+      // grid-column-gap: 40px;
+    }
+    form {
+      padding-left: 100px;
+    }
+  }
+}
