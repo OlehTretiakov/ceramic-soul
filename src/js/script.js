@@ -57,6 +57,27 @@ try {
     console.log(e)
 }
 
+try {
+    const tabs = document.querySelectorAll('.catalog__tab')
+    const contents = document.querySelectorAll('.catalog__content-item')
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', function () {
+            tabs.forEach((t, i) => {
+                t.classList.remove('catalog__tab-active')
+            })
+            contents.forEach((c, i) => {
+                c.style.display = 'none'
+            })
+            tab.classList.add('catalog__tab-active')
+            contents[index].style.display = 'flex'
+        })
+
+    })
+    contents.forEach((c,i)=> (c.style.display = i == 0 ? 'flex' : 'none'))
+} catch (error) {
+
+}
+
 
 
 
