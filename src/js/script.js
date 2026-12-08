@@ -7,6 +7,20 @@ import "purecss/build/grids-min.css";
 import "purecss/build/grids-responsive-min.css";
 import "/src/sass/style.scss";
 
+const burger = document.querySelector('.burger')
+const menu = document.querySelector('.header__menu')
+const close = document.querySelector('.header__menu-close')
+
+function changeMenuStatus() {
+    menu.classList.toggle('header__menu-active')
+
+    document.body.style.overflow =
+        menu.classList.contains('header__menu-active') ? 'hidden' : ''
+}
+
+burger.addEventListener('click', changeMenuStatus)
+close.addEventListener('click', changeMenuStatus)
+
 try {
     new Swiper('.works__slider', {
         modules: [Navigation, Pagination, Keyboard],
@@ -42,6 +56,8 @@ try {
 } catch (e) {
     console.log(e)
 }
+
+
 
 
 
