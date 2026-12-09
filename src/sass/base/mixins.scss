@@ -17,3 +17,22 @@
   background-color: transparent;
   cursor: pointer;
 }
+
+@mixin angle-decor {
+  &::after,
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    background-color: $dark;
+  }
+  &::before {
+    width: 200px;
+    height: 1px;
+  }
+  &::after {
+    height: 200px;
+    width: 1px;
+  }
+}

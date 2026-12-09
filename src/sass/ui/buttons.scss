@@ -36,6 +36,13 @@
 	}
 }
 
+.btn-read {
+	@include button;
+	width: 145px;
+	height: 32px;
+	font-size: 14px;
+}
+
 @media screen and (min-width: 1200px) {
 	.btn-default {
 		&:hover {
