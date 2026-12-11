@@ -1,5 +1,8 @@
 import Swiper from 'swiper';
 import { Navigation, Pagination, Keyboard } from 'swiper/modules';
+import JustValidate from 'just-validate';
+
+// const validate = new JustValidate('#form');
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -73,27 +76,55 @@ try {
         })
 
     })
-    contents.forEach((c,i)=> (c.style.display = i == 0 ? 'flex' : 'none'))
+    contents.forEach((c, i) => (c.style.display = i == 0 ? 'flex' : 'none'))
 } catch (error) {
 
 }
 
+try {
+    const validator = new JustValidate('form', { submitFormAutomatically: true });
+    validator
+        .addField('#name', [
+            {
+                rule: 'required',
+                errorMessage: 'Поле с именем заполнено не корректно'
+            },
+            {
+                rule: 'minLength',
+                value: 2,
+            },
+            {
+                rule: 'maxLength',
+                value: 40,
+            },
 
+        ])
+        .addField('#email', [
+            {
+                rule: 'required',
+            },
+            {
+                rule: 'email',
+            },
 
+        ])
+        .addField('#question', [
+            {
+                rule: 'required',
+            },
+            {
+                rule: 'minLength',
+                value: 10,
+            },
+        ])
+        .addField('#checkbox', [
+            {
+                rule: 'required',
+            },
+        ])
+        
 
+} catch (error) {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 

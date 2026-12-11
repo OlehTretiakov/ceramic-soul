@@ -128,11 +128,11 @@
               <fieldset>
                 <div class="touch__input-block">
                   <label for="name">Name</label>
-                  <input type="text" name="name" id="name" placeholder="Name" />
+                  <input required type="text" name="name" id="name" placeholder="Name" />
                 </div>
                 <div class="touch__input-block">
                   <label for="email">Email</label>
-                  <input
+                  <input required
                     type="email"
                     name="email"
                     id="email"
@@ -142,11 +142,11 @@
               </fieldset>
               <div class="form__group">
                 <label for="question">Your question</label>
-                <textarea name="question" id="question"></textarea>
+                <textarea required name="question" id="question"></textarea>
               </div>
 
               <label class="form__checkbox" for="checkbox">
-                <input type="checkbox" name="checkbox" id="checkbox" />
+                <input required type="checkbox" name="checkbox" id="checkbox" />
                 <span>I agree with the terms</span>
               </label>
               <button class="btn-send" type="submit">send request</button>
